@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  Alert,
   Box,
   Button,
   Checkbox,
@@ -9,8 +10,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
-import { Link as RouterLink, Navigate, useSearchParams } from 'react-router-dom'
+import { Link as RouterLink, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import AuthPageLayout from '../layout/AuthPageLayout'
+import { defaultPathForPlatformRole, login } from '../api/auth'
 
 /** Dense checkbox row — minimal padding, tight label gap (login only). */
 const compactCheckboxSx = {
@@ -29,19 +31,73 @@ const compactLabelSx = {
   },
 }
 
+function safeInternalPath(path) {
+  return path && path.startsWith('/') && !path.startsWith('//') ? path : null
+}
+
 function SignInForm() {
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [rememberMe, setRememberMe] = useState(false)
-  const [signInAsBusinessOwner, setSignInAsBusinessOwner] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setError(null)
+    const trimmed = email.trim()
+    if (!trimmed || !password) {
+      setError('Enter email and password.')
+      return
+    }
+    setLoading(true)
+    try {
+      const data = await login({
+        email: trimmed,
+        password,
+        rememberMe,
+        deviceType: 'web',
+      })
+      const role = data?.user?.platformRole
+      const next =
+        safeInternalPath(searchParams.get('redirect')) ||
+        safeInternalPath(searchParams.get('next')) ||
+        defaultPathForPlatformRole(role)
+      navigate(next, { replace: true })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign in failed.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
-    <Stack spacing={1.25} component="form" onSubmit={(e) => e.preventDefault()} noValidate>
-      <TextField label="Email" type="email" fullWidth autoComplete="email" disabled placeholder="you@company.com" />
+    <Stack spacing={1.25} component="form" onSubmit={handleSubmit} noValidate>
+      {error && (
+        <Alert severity="error" sx={{ py: 0.25 }}>
+          {error}
+        </Alert>
+      )}
+      <TextField
+        label="Email"
+        type="email"
+        fullWidth
+        autoComplete="email"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@company.com"
+      />
       <TextField
         label="Password"
         type="password"
         fullWidth
         autoComplete="current-password"
-        disabled
+        required
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
         placeholder="••••••••"
       />
 
@@ -73,26 +129,8 @@ function SignInForm() {
         </Link>
       </Box>
 
-      <FormControlLabel
-        sx={{
-          ...compactLabelSx,
-          alignItems: 'flex-start',
-          mt: -0.25,
-        }}
-        control={
-          <Checkbox
-            size="small"
-            sx={{ ...compactCheckboxSx, alignSelf: 'flex-start', mt: 0.125 }}
-            checked={signInAsBusinessOwner}
-            onChange={(e) => setSignInAsBusinessOwner(e.target.checked)}
-            color="primary"
-          />
-        }
-        label="Sign in as business owner"
-      />
-
-      <Button variant="contained" size="medium" fullWidth disabled>
-        Sign in
+      <Button variant="contained" size="medium" fullWidth type="submit" disabled={loading}>
+        {loading ? 'Signing in…' : 'Sign in'}
       </Button>
     </Stack>
   )
@@ -107,7 +145,7 @@ export default function SignInPage() {
   return (
     <AuthPageLayout
       title="Sign in"
-      subtitle="Use your work email and password. Fields stay disabled until Platform auth is connected."
+      subtitle="Use your email and password. The Platform API issues a Sanctum token (stored in the browser for this app)."
       heroTitle="Welcome back — pick up where you left off"
       heroSubtitle="Manage your storefront, review performance, and collaborate with your team from one place. Secure sign-in keeps your business data protected."
     >

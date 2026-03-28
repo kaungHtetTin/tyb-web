@@ -8,6 +8,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import AppShell from './AppShell'
 import { titleForPath } from './routeTitle'
 
+/** Retail consumer-facing shell (Phase 2 / post-GA per PROJECT_SPECIFICATION §3.3). */
 const navItems = [
   { to: '/customer', label: 'Home', icon: HomeIcon, exact: true },
   { to: '/customer/discover', label: 'Discover', icon: ExploreIcon },
@@ -24,7 +25,7 @@ const routeTitles = {
   '/customer/help': 'Help',
 }
 
-export default function CustomerLayout() {
+export default function RetailConsumerLayout() {
   const { pathname } = useLocation()
   const title = titleForPath(pathname, routeTitles)
 
@@ -32,8 +33,8 @@ export default function CustomerLayout() {
     <AppShell
       title={title}
       navItems={navItems}
-      drawerTitle="Customer"
-      appBarTitle="Customer"
+      drawerTitle="Shop"
+      appBarTitle="Shop"
       brandIcon={ShoppingBagOutlinedIcon}
       appBarColor="default"
     >

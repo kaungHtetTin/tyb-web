@@ -12,11 +12,15 @@ This client uses **Material UI (MUI)** with a **compact, dense** visual system. 
 | Global baseline | `src/main.jsx` (`CssBaseline`) |
 | Shared shell (drawer + app bar + main) | `src/layout/AppShell.jsx` |
 | Platform shell (Home, UI showcase) | `src/layout/AppLayout.jsx` → uses `AppShell` |
-| **Admin** shell + nav | `src/layout/AdminLayout.jsx` |
-| **Business owner** shell + nav | `src/layout/BusinessOwnerLayout.jsx` |
-| **Customer** shell + nav | `src/layout/CustomerLayout.jsx` |
+| **Platform admin** shell + nav | `src/layout/AdminLayout.jsx` → routes under `src/platform/admin/` |
+| **Business hub** (all businesses + shared tools) | `src/layout/BusinessHubLayout.jsx` → `src/modules/business-hub/` (`/business/*`) |
+| **Retail operator** (owner / staff) shell + nav | `src/layout/RetailOperatorLayout.jsx` → `src/modules/retail/operator/` |
+| **Retail consumer** (Phase 2) shell + nav | `src/layout/RetailConsumerLayout.jsx` → `src/modules/retail/consumer/` |
+| Shared placeholders | `src/shared/` |
 | Auth split layout (login / signup / forgot password) | `src/layout/AuthPageLayout.jsx` |
 | Component gallery / reference | `/showcase` → `src/pages/ShowcasePage.jsx` |
+
+Folder layout matches **`specifications/PROJECT_SPECIFICATION.md`**: **Platform** UI (`platform/admin`), **Business hub** (`modules/business-hub`) for multi-business + shared features, and **Retail module** UI (`modules/retail/...`). **`/retail/*`** is day-to-day POS; **`/customer/*`** is the consumer shell (post-GA). **`/business-owner/*`** redirects to **`/business`**.
 
 ---
 
@@ -91,13 +95,14 @@ These are set in `theme.js` `components` overrides. Override locally only when n
 - **Nav:** Home (`/`), UI showcase (`/showcase`).
 - **App bar / drawer brand:** “Business OS” + storefront icon; **`color="primary"`** app bar.
 
-### Role app layouts (`AdminLayout`, `BusinessOwnerLayout`, `CustomerLayout`)
+### App layouts (`AdminLayout`, `RetailOperatorLayout`, `RetailConsumerLayout`)
 
-- Each app has its **own drawer links** and **app bar title** (Admin / Business / Customer).
-- **Admin:** primary-colored app bar; nav → Home, Users, Security, Reports, Settings (under `/admin/...`).
-- **Business owner:** secondary-colored app bar; nav → Home, Storefront, Orders, Team, Analytics (under `/business-owner/...`).
-- **Customer:** neutral (`default`) app bar; nav → Home, Discover, Orders, Account, Help (under `/customer/...`).
-- Nested routes use **`useLocation()`** + a small **`routeTitle.js`** map (pathname → heading) because **`BrowserRouter`** does not support `useMatches()` with route `handle` (that requires a data router). Layouts render **`Outlet`** and pass the title into `AppShell`.
+- Each app has its **own drawer links** and **app bar title**.
+- **Platform admin:** primary-colored app bar; nav → Home, Users, Security, Reports, Settings (under `/admin/...`).
+- **Business hub:** secondary-colored app bar; nav — Overview, Account & security, Notifications, Retail (POS), Add business (`/business/...`).
+- **Retail operator:** same secondary styling; nav includes **Business hub** + Retail dashboard, Products, Inventory, POS, etc. (`/retail/...`).
+- **Retail consumer:** neutral (`default`) app bar; nav → Home, Discover, Orders, Account, Help (under `/customer/...`; Phase 2 / post-GA).
+- Nested routes use **`useLocation()`** + **`routeTitle.js`** (pathname → heading). Layouts render **`Outlet`** and pass the title into `AppShell`.
 
 ### Auth layout (`AuthPageLayout`)
 
@@ -108,7 +113,7 @@ These are set in `theme.js` `components` overrides. Override locally only when n
 
 ### New screens
 
-1. Use **`AppLayout`** for global platform pages; use **`AdminLayout` / `BusinessOwnerLayout` / `CustomerLayout`** (via route trees under `src/apps/*`) for each product area; **`AuthPageLayout`** only for unauthenticated auth flows.
+1. Use **`AppLayout`** for global platform pages; use **`AdminLayout` / `BusinessHubLayout` / `RetailOperatorLayout` / `RetailConsumerLayout`** (via `src/platform/admin/`, `src/modules/business-hub/`, `src/modules/retail/*/`); **`AuthPageLayout`** only for unauthenticated auth flows.
 2. Prefer **`Stack`** with `spacing={1}`–`1.5` between blocks.
 3. Use **`Card variant="outlined"`** for grouped content; avoid extra `boxShadow` unless necessary.
 

@@ -144,11 +144,11 @@ export default function AuthPageLayout({ title, subtitle, heroTitle, heroSubtitl
 
           <Box sx={{ mt: 2.5, pt: 1.5, borderTop: 1, borderColor: 'divider' }}>
             <Typography variant="caption" color="text.secondary" component="p" sx={{ lineHeight: 1.5 }}>
-              By continuing, you agree to placeholder terms. Wire authentication to{' '}
+              By continuing, you agree to placeholder terms.               Platform auth uses{' '}
               <Box component="code" sx={{ bgcolor: 'action.hover', px: 0.5, py: 0.125, borderRadius: 0.5 }}>
-                /api/v1/...
-              </Box>{' '}
-              when your backend is ready.
+                /api/v1/auth/...
+              </Box>
+              .
             </Typography>
             <Link
               component={RouterLink}

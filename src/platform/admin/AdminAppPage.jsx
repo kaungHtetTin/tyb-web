@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AdminLayout from '../../layout/AdminLayout'
 import AdminHomePage from './AdminHomePage'
-import AppPlaceholderPage from '../shared/AppPlaceholderPage'
+import AppPlaceholderPage from '../../shared/AppPlaceholderPage'
 
 export default function AdminAppPage() {
   return (

@@ -8,25 +8,30 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import BusinessCenterIcon from '@mui/icons-material/BusinessCenter'
 import StorefrontIcon from '@mui/icons-material/Storefront'
-import LocalOfferIcon from '@mui/icons-material/LocalOffer'
-import GroupIcon from '@mui/icons-material/Group'
-import BarChartIcon from '@mui/icons-material/BarChart'
+import CategoryIcon from '@mui/icons-material/Category'
+import LayersIcon from '@mui/icons-material/Layers'
+import PointOfSaleIcon from '@mui/icons-material/PointOfSale'
+import AssessmentIcon from '@mui/icons-material/Assessment'
+
 const metrics = [
-  { label: 'Open orders', value: '—', hint: 'Today' },
-  { label: 'Revenue (period)', value: '—', hint: 'Placeholder' },
-  { label: 'Active customers', value: '—', hint: 'Last 30 days' },
+  { label: "Today's sales", value: '—', hint: 'Connect Retail API' },
+  { label: 'Recent transactions', value: '—', hint: 'Last 24h' },
+  { label: 'Low-stock alerts', value: '—', hint: 'Rules TBD' },
 ]
 
-export default function BusinessOwnerHomePage() {
+export default function RetailOperatorHomePage() {
   return (
     <Stack spacing={1.5}>
         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-          <BusinessCenterIcon color="primary" fontSize="small" />
+          <StorefrontIcon color="primary" fontSize="small" />
           <Typography variant="body2" color="text.secondary">
-            Your merchant workspace — offers, storefront, and team. Metrics are placeholders until business APIs are
-            connected.
+            Retail operator workspace (owner & staff) — catalog, inventory, POS, and receipts. Metrics are placeholders
+            until{' '}
+            <Box component="code" sx={{ fontSize: '0.75rem' }}>
+              /api/v1/retail
+            </Box>{' '}
+            is wired.
           </Typography>
         </Stack>
 
@@ -56,24 +61,24 @@ export default function BusinessOwnerHomePage() {
 
         <Card variant="outlined">
           <CardHeader
-            title="Run your business"
-            subheader="Jump into common tasks"
+            title="Run the shop"
+            subheader="Jump into common retail tasks"
             sx={{ py: 1, '& .MuiCardHeader-subheader': { mt: 0 } }}
             action={<Chip label="Placeholder" size="small" variant="outlined" />}
           />
           <CardContent sx={{ pt: 0 }}>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} flexWrap="wrap" useFlexGap>
-              <Button variant="outlined" size="small" startIcon={<StorefrontIcon />} disabled>
-                Storefront
+              <Button variant="outlined" size="small" startIcon={<CategoryIcon />} disabled>
+                Products
               </Button>
-              <Button variant="outlined" size="small" startIcon={<LocalOfferIcon />} disabled>
-                Offers
+              <Button variant="outlined" size="small" startIcon={<LayersIcon />} disabled>
+                Inventory
               </Button>
-              <Button variant="outlined" size="small" startIcon={<GroupIcon />} disabled>
-                Staff
+              <Button variant="outlined" size="small" startIcon={<PointOfSaleIcon />} disabled>
+                New sale
               </Button>
-              <Button variant="outlined" size="small" startIcon={<BarChartIcon />} disabled>
-                Analytics
+              <Button variant="outlined" size="small" startIcon={<AssessmentIcon />} disabled>
+                Reports
               </Button>
             </Stack>
           </CardContent>
@@ -90,9 +95,9 @@ export default function BusinessOwnerHomePage() {
                 <Typography variant="body2" color="text.secondary" component="div">
                   Add nested routes under{' '}
                   <Box component="code" sx={{ bgcolor: 'action.hover', px: 0.5, borderRadius: 0.5, fontSize: '0.75rem' }}>
-                    /business-owner
+                    /retail
                   </Box>{' '}
-                  for catalog, orders, and payouts. This home view stays at the index route.
+                  for products, POS, stock, and receipts. This dashboard stays at the index route.
                 </Typography>
               </Box>
             </Stack>

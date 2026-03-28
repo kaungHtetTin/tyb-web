@@ -18,3 +18,12 @@ export async function getHealth() {
   }
   return res.json()
 }
+
+/** Retail module API (see specifications/SPEC_SERVER_API.md). */
+export async function getRetailHealth() {
+  const res = await fetch(apiUrl('/api/v1/retail/health'))
+  if (!res.ok) {
+    throw new Error(`Retail health check failed (${res.status})`)
+  }
+  return res.json()
+}

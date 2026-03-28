@@ -16,6 +16,7 @@ import {
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import { Link, useLocation } from 'react-router-dom'
+import AppBarUserMenu from './AppBarUserMenu'
 
 const defaultDrawerWidth = 220
 
@@ -108,6 +109,7 @@ export default function AppShell({
           <Typography variant="subtitle1" noWrap component="div" sx={{ flexGrow: 1, fontWeight: 700 }}>
             {appBarTitle}
           </Typography>
+          <AppBarUserMenu appBarColor={appBarColor} />
         </Toolbar>
       </AppBar>
 
